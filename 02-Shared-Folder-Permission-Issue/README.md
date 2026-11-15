@@ -73,7 +73,7 @@ The account could open and read `Test-Report.txt` but could not save modificatio
 
 This indicated that file access was available, but the permissions required to save changes were insufficient.
 
-![Shared Folder Access Denied](02-Shared-Folder-Access-Denied.png)
+![02-Shared-Folder-Permission-Issue](02-Shared-Folder-Permission-Issue.png)
 
 ### 2. NTFS Effective Access
 
