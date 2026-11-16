@@ -43,74 +43,69 @@ Because the shared folder was accessible directly, the investigation focused on 
 flowchart TD
     A["User reports Department S: drive missing"]
 
-    B["Initial triage:<br/>Confirm user and workstation<br/>Which drive is missing?<br/>When did the issue start?<br/>Are other users affected?<br/>What is the business impact?"]
+    B["Initial triage:<br/>Which drive and workstation?<br/>When was it last available?<br/>Are other users affected?<br/>Can work continue without it?<br/>What is the business impact?"]
 
-    C["Check File Explorer → This PC"]
-    D{"S: drive visible?"}
+    C["Check File Explorer → This PC<br/>Confirm S: drive is missing"]
 
-    E["Investigate drive access or other reported symptoms"]
-    F["Test direct UNC access:<br/>\\WIN-2OHH0UDL9CT\Department"]
-    G{"Shared folder accessible?"}
+    D["Test direct shared-folder access:<br/>\\WIN-2OHH0UDL9CT\Department"]
 
-    H["Investigate network path, DNS,<br/>SMB connectivity and permissions"]
+    E{"Shared folder accessible?"}
 
-    I["Check applied user policies:<br/>gpresult /scope user /r"]
-    J{"Drive-mapping GPO applied?"}
+    F["No → Investigate network connectivity,<br/>share availability and permissions"]
 
-    K["Check drive mapping settings,<br/>item-level targeting and drive-letter conflicts"]
+    G["Yes → Share accessible<br/>Focus on drive-mapping configuration"]
 
-    L["Check user's OU in ADUC<br/>and GPO configuration in GPMC"]
+    H["Check applied user policies:<br/>gpresult /scope user /r"]
 
-    M{"Drive-mapping preference exists?"}
-    N["Missing preference:<br/>Correct lab setup or escalate<br/>configuration issue"]
-    O["Refresh policy and retest"]
+    I{"Drive-mapping GPO applied?"}
 
-    P["Compare user's OU<br/>with GPO link location"]
-    Q{"GPO linked within<br/>user's applicable OU scope?"}
+    J["Yes → Check drive-map preference,<br/>item-level targeting and drive-letter conflicts"]
 
-    R["Investigate security filtering,<br/>inheritance and policy processing"]
+    K["No → Compare user's OU in ADUC<br/>with GPO links in GPMC"]
 
-    S["Root cause:<br/>User in HR OU<br/>GPO linked to Lab-DriveMapping OU"]
+    L{"GPO linked within<br/>user's applicable OU scope?"}
 
-    T["L1: Document findings and<br/>escalate for authorized GPO change"]
+    M["Yes → Check security filtering,<br/>inheritance and policy processing<br/>Escalate if required"]
 
-    U["Authorized lab correction:<br/>Link existing GPO to HR OU<br/>Retain security-group targeting"]
+    N["No → Root cause identified:<br/>User in HR OU<br/>GPO linked to Lab-DriveMapping OU"]
 
-    V["Run gpupdate /force<br/>Sign out and sign back in"]
+    O{"Authorized to modify<br/>GPO scope?"}
 
-    W{"GPO appears in gpresult?"}
-    X["Continue investigation<br/>or escalate with evidence"]
+    P["No → Escalate with user impact,<br/>gpresult findings and OU mismatch"]
 
-    Y{"Department S: visible<br/>and accessible?"}
+    Q["Yes → Authorized lab correction:<br/>Link existing GPO to HR OU<br/>Preserve security-group targeting"]
 
-    Z["Open Test-Report.txt<br/>Verify existing file contents"]
+    R["Run gpupdate /force<br/>Sign out and sign back in"]
 
-    AA["Confirm user-facing resolution<br/>Update ticket and resolution notes"]
+    S["Verify GPO application:<br/>gpresult /scope user /r"]
 
-    A --> B --> C --> D
-    D -->|Yes| E
-    D -->|No| F --> G
-    G -->|No| H
-    G -->|Yes| I --> J
+    T{"GPO applied and<br/>S: drive available?"}
 
-    J -->|Yes| K
-    J -->|No| L --> M
+    U["No → Investigate remaining failure<br/>or escalate with evidence"]
 
-    M -->|No| N --> O --> P
-    M -->|Yes| P
+    V["Yes → Open Department S:<br/>Verify Test-Report.txt is accessible"]
 
-    P --> Q
-    Q -->|Yes| R
-    Q -->|No| S --> T --> U --> V --> W
+    W["Confirm user-facing resolution<br/>Document findings, actions and verification<br/>Update ServiceNow ticket"]
 
-    W -->|No| X
-    W -->|Yes| Y
+    A --> B --> C --> D --> E
 
-    Y -->|No| X
-    Y -->|Yes| Z --> AA
+    E -->|No| F
+    E -->|Yes| G --> H --> I
+
+    I -->|Yes| J
+    I -->|No| K --> L
+
+    L -->|Yes| M
+    L -->|No| N --> O
+
+    O -->|No| P
+    O -->|Yes| Q --> R --> S --> T
+
+    T -->|No| U
+    T -->|Yes| V --> W
 ```
 
-**Flowchart note:** Alternative branches represent possible L1 troubleshooting paths, not steps that were all performed. During lab preparation, the missing drive-mapping preference was corrected and the failure was reproduced again before changing the GPO link. The confirmed remaining cause was the OU scope mismatch.
+**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making; they do not imply every branch was tested. In the lab, Department (S:) was missing, direct UNC access worked, and `gpresult` confirmed the drive-mapping GPO was not applied. Investigation identified that the user belonged to the HR OU while the GPO was linked to the Lab-DriveMapping OU. During lab preparation, a missing drive-mapping preference was corrected before the final scope-related failure was reproduced. The controlled administrator correction linked the existing GPO to the HR OU. After Group Policy refresh and a new sign-in, the GPO applied, S: appeared, and `Test-Report.txt` was accessible. In production, an L1 technician would escalate unauthorized GPO changes. ServiceNow documentation remains pending.
 
 ## Investigation & Findings
 
