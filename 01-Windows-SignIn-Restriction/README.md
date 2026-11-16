@@ -32,25 +32,50 @@ The account was enabled and not locked. Based on the error and initial findings,
 
 ```mermaid
 flowchart TD
-    A["User unable to sign in to CLIENT1"]
-    B["Confirm exact Windows error"]
-    C["Check AD account status"]
-    D{"Account enabled and not locked?"}
-    E["Investigate account state"]
-    F["Review AD Log On To settings"]
-    G{"CLIENT1 permitted?"}
-    H["Investigate other sign-in causes"]
-    I["CLIENT2 listed; CLIENT1 missing"]
-    J["Add CLIENT1 to permitted workstations"]
-    K["Retest domain sign-in"]
-    L["Sign-in successful"]
+    A["User cannot sign in to CLIENT1<br/>Your account is configured to<br/>prevent you from using this PC"]
 
-    A --> B --> C --> D
-    D -->|No| E
-    D -->|Yes| F --> G
+    B["Initial triage:<br/>Which account and workstation?<br/>Can you sign in elsewhere?<br/>When did this start?<br/>What is the business impact?"]
+
+    C["Reproduce sign-in error<br/>on CLIENT1"]
+
+    D["Check user account in ADUC:<br/>Account status and Log On To settings"]
+
+    E{"Account enabled<br/>and unlocked?"}
+
+    F["No → Follow approved account<br/>recovery process or escalate"]
+
+    G{"CLIENT1 allowed<br/>under Log On To?"}
+
+    H["Yes → Investigate other<br/>sign-in restrictions or escalate"]
+
+    I["No → Root cause identified:<br/>Only CLIENT2 is permitted"]
+
+    J{"Workstation access<br/>change authorized?"}
+
+    K["No → Escalate with error,<br/>account status and restriction findings"]
+
+    L["Yes → Add CLIENT1 to allowed<br/>workstations; retain CLIENT2"]
+
+    M["Retry sign-in on CLIENT1<br/>Verify identity using whoami"]
+
+    N{"Sign-in successful?"}
+
+    O["No → Investigate or escalate<br/>with updated findings"]
+
+    P["Yes → Confirm access restored<br/>Document resolution and verification"]
+
+    A --> B --> C --> D --> E
+    E -->|No| F
+    E -->|Yes| G
     G -->|Yes| H
-    G -->|No| I --> J --> K --> L
+    G -->|No| I --> J
+    J -->|No| K
+    J -->|Yes| L --> M --> N
+    N -->|No| O
+    N -->|Yes| P
 ```
+
+**Troubleshooting note:** Initial triage questions and alternative branches represent realistic L1 decision-making, not additional actions performed. In the controlled lab, the account was enabled and unlocked, but its AD `Log On To` restriction allowed CLIENT2 only. After correcting the restriction to permit CLIENT1 while retaining CLIENT2, domain sign-in succeeded and `whoami` confirmed `techcorp\abel.tuter`. In production, identity verification and appropriate authorization are required before account changes. ServiceNow documentation remains pending.
 
 ## Investigation & Findings
 
