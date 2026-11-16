@@ -39,67 +39,65 @@ The administrator-credential prompt was expected Windows security behaviour rath
 
 ```mermaid
 flowchart TD
-    A["User requests 7-Zip installation<br/>Windows asks for administrator credentials"]
+    A["User requests 7-Zip<br/>to extract work-related ZIP files"]
 
-    B["Initial triage:<br/>Confirm requester and workstation<br/>Which application is needed?<br/>What is the business purpose?<br/>How urgent is the request?<br/>Has installation been approved?"]
+    B["Initial triage:<br/>Which software and why?<br/>Is it already installed?<br/>Is the request urgent?<br/>Is the software approved?"]
 
-    C["Check Settings → Apps → Installed apps"]
-    D{"7-Zip already installed?"}
+    C["Check installed applications<br/>on CLIENT1"]
 
-    E["Help user locate and use<br/>the existing application"]
+    D{"7-Zip installed?"}
 
-    F["7-Zip not installed<br/>Confirm installer source and requirements"]
+    E["Yes → Help user locate 7-Zip<br/>and test file extraction"]
 
-    G["Launch official installer<br/>using standard user account"]
+    F["No → Confirm approved software,<br/>official source and installation requirements"]
 
-    H{"Administrator credentials required?"}
+    G{"Installation authorized?"}
 
-    I["Review installation method<br/>and organizational policy"]
+    H["No → Hold request<br/>Obtain approval or escalate"]
 
-    J["UAC requests administrator credentials<br/>Confirm elevated privileges are required"]
+    I["Yes → Launch installer<br/>using standard user account"]
 
-    K{"Software installation authorized?"}
+    J{"Administrator credentials required?"}
 
-    L["Do not bypass UAC<br/>Hold request or route for approval"]
+    K["No → Install using<br/>approved standard procedure"]
 
-    M["Controlled lab:<br/>Simulated approval<br/>Use lab administrator credentials"]
+    L["Yes → UAC prompts for<br/>administrator credentials"]
 
-    N["Install 7-Zip<br/>Keep standard user privileges unchanged"]
+    M["Use authorized administrator<br/>credentials for installation<br/>Do not grant permanent admin access"]
 
-    O{"Installation successful?"}
+    N{"Installation successful?"}
 
-    P["Investigate installation error<br/>or escalate with findings"]
+    O["No → Document error<br/>Troubleshoot or escalate"]
 
-    Q["Create Department-Report.zip<br/>Extract using 7-Zip"]
+    P["Yes → Create test ZIP<br/>Extract using 7-Zip"]
 
-    R{"Extraction successful?"}
+    Q{"Extracted file opens correctly?"}
 
-    S["Investigate application<br/>or extraction issue"]
+    R["No → Investigate extraction failure<br/>or escalate with findings"]
 
-    T["Open extracted Department-Report.txt<br/>Verify expected contents"]
+    S["Yes → Verify requested<br/>functionality is working"]
 
-    U["Confirm user can perform requested task"]
-
-    V["Document service request:<br/>Authorization, action, verification<br/>and customer-visible completion update"]
+    T["Document request, authorization,<br/>installation and verification<br/>Update ServiceNow"]
 
     A --> B --> C --> D
-    D -->|Yes| E --> U
-    D -->|No| F --> G --> H
 
-    H -->|No| I --> K
-    H -->|Yes| J --> K
+    D -->|Yes| E --> S
+    D -->|No| F --> G
 
-    K -->|No| L
-    K -->|Yes| M --> N --> O
+    G -->|No| H
+    G -->|Yes| I --> J
 
-    O -->|No| P
-    O -->|Yes| Q --> R
+    J -->|No| K --> N
+    J -->|Yes| L --> M --> N
 
-    R -->|No| S
-    R -->|Yes| T --> U --> V
+    N -->|No| O
+    N -->|Yes| P --> Q
+
+    Q -->|No| R
+    Q -->|Yes| S --> T
 ```
 
-**Workflow note:** The initial triage questions and alternative branches represent a realistic L1 service-request workflow; they are not claims that every question was asked or every branch was tested. In the controlled lab, 7-Zip was confirmed absent, the UAC credential prompt was reproduced, lab authorization was simulated, and installation was completed using administrator credentials. Successful extraction and file access were verified. ServiceNow documentation remains pending.
+**Workflow note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making, not additional actions performed. In the controlled lab, 7-Zip was absent, the official installer triggered a UAC administrator credential prompt, and installation proceeded under simulated authorization using administrator credentials. The standard user retained their existing permissions. A ZIP file was created, extracted with 7-Zip, and its contents were successfully opened. Actual organizational approval was not obtained, and ServiceNow documentation remains pending.
 
 ## Investigation & Findings
 
