@@ -3,13 +3,11 @@
 
 ## Incident Summary
 
-A Windows 11 workstation was unable to access a website despite having working network connectivity.
-
-When attempting to open `www.wikipedia.org` in Microsoft Edge, the browser displayed:
+A user was unable to access a website on their Windows 11 workstation. When attempting to open `www.wikipedia.org` in Microsoft Edge, the browser displayed:
 
 > Hmmm... can't reach this page. The server IP address could not be found.
 
-The issue was reproduced in a controlled lab by configuring CLIENT1 with incorrect DNS server addresses.
+The issue was reproduced in a controlled lab by configuring CLIENT1 with incorrect DNS server addresses, preventing the workstation from resolving website names.
 
 **Environment**
 - Windows 11 — Domain-joined workstation (CLIENT1)
