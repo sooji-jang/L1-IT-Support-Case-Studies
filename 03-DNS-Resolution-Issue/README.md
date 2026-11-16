@@ -32,35 +32,71 @@ The investigation focused on determining whether CLIENT1 had a general network c
 
 Since CLIENT1 could establish an external connection by IP address but could not resolve website names using its configured DNS servers, the investigation focused on DNS configuration.
 
+
 ## Troubleshooting Flow
 
 ```mermaid
 flowchart TD
-    A["Website cannot be reached"]
-    B["Confirm browser error and affected website"]
-    C["Check IP configuration and network connectivity"]
-    D{"External connection by IP works?"}
-    E["Investigate network connectivity"]
-    F["Test DNS resolution with nslookup"]
-    G{"Default DNS lookup succeeds?"}
-    H["Investigate other website access causes"]
-    I["Query alternative DNS server directly"]
-    J{"Alternative DNS lookup succeeds?"}
-    K["Investigate DNS service or connectivity"]
-    L["Inspect configured IPv4 and IPv6 DNS servers"]
-    M["Incorrect DNS server addresses identified"]
-    N["Restore approved DNS configuration"]
-    O["Verify internal and external DNS resolution"]
-    P["Confirm website loads successfully"]
+    A["User reports Wikipedia won't open<br/>Server IP address could not be found"]
 
-    A --> B --> C --> D
-    D -->|No| E
-    D -->|Yes| F --> G
-    G -->|Yes| H
-    G -->|No| I --> J
-    J -->|No| K
-    J -->|Yes| L --> M --> N --> O --> P
+    B["Initial triage:<br/>Which website and browser?<br/>What is the exact error?<br/>When did it start?<br/>Are other websites or users affected?<br/>What is the business impact?"]
+
+    C["Reproduce error in Edge<br/>on CLIENT1"]
+
+    D["Test IP connectivity:<br/>Test-NetConnection 1.1.1.1 -Port 443"]
+
+    E{"TCP connection successful?"}
+
+    F["No → Investigate local network,<br/>gateway and external connectivity"]
+
+    G["Yes → IP connectivity confirmed<br/>to tested destination"]
+
+    H["Test default DNS resolution:<br/>nslookup www.wikipedia.org"]
+
+    I{"DNS lookup successful?"}
+
+    J["Yes → Investigate browser,<br/>proxy or website-specific issues"]
+
+    K["No → DNS lookup times out<br/>Inspect DNS settings on both adapters"]
+
+    L["Test alternate resolver:<br/>nslookup www.wikipedia.org 1.1.1.1"]
+
+    M{"Alternate DNS lookup works?"}
+
+    N["No → Investigate broader DNS<br/>connectivity or escalate"]
+
+    O["Yes → Problem points to<br/>configured DNS resolver path"]
+
+    P["Lab finding:<br/>Invalid IPv4 DNS on both adapters<br/>and invalid IPv6 DNS on NAT adapter"]
+
+    Q["Restore correct DNS settings:<br/>Ethernet → 192.168.56.106<br/>NAT adapter → Automatic DNS"]
+
+    R["Verify DNS resolution:<br/>nslookup www.wikipedia.org<br/>nslookup techcorp.local"]
+
+    S{"External and internal<br/>DNS resolution successful?"}
+
+    T["No → Investigate remaining<br/>DNS configuration issue"]
+
+    U["Yes → Open Wikipedia in Edge<br/>Confirm website loads"]
+
+    V["Document findings, correction<br/>and user-facing verification<br/>Update ServiceNow ticket"]
+
+    A --> B --> C --> D --> E
+
+    E -->|No| F
+    E -->|Yes| G --> H --> I
+
+    I -->|Yes| J
+    I -->|No| K --> L --> M
+
+    M -->|No| N
+    M -->|Yes| O --> P --> Q --> R --> S
+
+    S -->|No| T
+    S -->|Yes| U --> V
 ```
+
+**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making; they do not imply every branch was tested. In the controlled lab, Wikipedia failed to load in Edge with a DNS-related error. `Test-NetConnection 1.1.1.1 -Port 443` succeeded, but the default `nslookup www.wikipedia.org` timed out. An explicit lookup using `1.1.1.1` succeeded, pointing to the client's configured DNS resolver path. The simulated fault involved invalid IPv4 DNS settings on both network adapters and an invalid IPv6 DNS server on the NAT adapter. Restoring the domain DNS server (`192.168.56.106`) on the host-only adapter and automatic DNS on the NAT adapter restored internal and external name resolution. Wikipedia then loaded successfully in Edge. The browser's original Secure DNS setting was also restored after testing. ServiceNow documentation remains pending.
 
 ## Investigation & Findings
 
