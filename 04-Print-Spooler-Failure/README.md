@@ -36,35 +36,80 @@ In a real support interaction, additional questions would establish whether prin
 
 Since the document opened normally and the printer was installed, the investigation proceeded to the Windows printing service.
 
+
 ## Troubleshooting Flow
 
 ```mermaid
 flowchart TD
-    A["User unable to print document"]
-    B["Confirm error and selected printer"]
-    C["Verify document opens normally"]
-    D{"Printer installed?"}
-    E["Investigate missing printer or driver"]
-    F["Check printer status and reproduce error"]
-    G["Check Print Spooler service"]
-    H{"Print Spooler running?"}
-    I["Investigate queue, driver or application"]
-    J["Print Spooler stopped"]
-    K["Start service using authorized admin access"]
-    L["Verify Print Spooler is running"]
-    M["Retest same document"]
-    N{"Printing successful?"}
-    O["Continue investigation or escalate"]
-    P["Verify generated PDF opens correctly"]
+    A["User reports printing failure<br/>Microsoft Print to PDF"]
+
+    B["Initial triage:<br/>Which application and printer?<br/>What error message appears?<br/>When did the problem start?<br/>Are other printers or users affected?<br/>What is the business impact?"]
+
+    C["Reproduce printing issue<br/>from Notepad on CLIENT1"]
+
+    D{"What happens when printing?"}
+
+    E["Error 0x800706ba<br/>RPC server unavailable"]
+
+    F["Different error or symptom:<br/>Investigate the observed behavior"]
+
+    G{"Microsoft Print to PDF<br/>listed in Windows?"}
+
+    H["Printer missing:<br/>Check installation or Windows feature<br/>Escalate if needed"]
+
+    I["Printer listed but unavailable:<br/>Investigate local printing service"]
+
+    J["Check Print Spooler status:<br/>Get-Service -Name Spooler"]
+
+    K{"Print Spooler running?"}
+
+    L["Yes: Investigate print queue,<br/>printer configuration and other errors"]
+
+    M["No: Print Spooler is stopped<br/>Printing service failure identified"]
+
+    N{"L1 authorized to restart<br/>the service?"}
+
+    O["No: Escalate with error message,<br/>service status and user impact"]
+
+    P["Yes: Restart service<br/>using elevated permissions:<br/>Start-Service -Name Spooler"]
+
+    Q["Verify service status:<br/>Get-Service -Name Spooler"]
+
+    R{"Service running?"}
+
+    S["No: Document failure<br/>and escalate for further investigation"]
+
+    T["Retry printing the same<br/>Notepad document to PDF"]
+
+    U{"Print operation successful?"}
+
+    V["No: Record new findings<br/>Investigate further or escalate"]
+
+    W["Open saved PDF<br/>Verify document contents"]
+
+    X["Confirm user-facing resolution<br/>Document actions and verification<br/>Update ServiceNow ticket"]
 
     A --> B --> C --> D
-    D -->|No| E
-    D -->|Yes| F --> G --> H
-    H -->|Yes| I
-    H -->|No| J --> K --> L --> M --> N
+    D -->|0x800706ba| E --> G
+    D -->|Other result| F
+
+    G -->|No| H
+    G -->|Yes| I --> J --> K
+
+    K -->|Yes| L
+    K -->|No| M --> N
+
     N -->|No| O
-    N -->|Yes| P
+    N -->|Yes| P --> Q --> R
+
+    R -->|No| S
+    R -->|Yes| T --> U
+
+    U -->|No| V
+    U -->|Yes| W --> X
 ```
+
+**Troubleshooting note:** Initial triage questions and alternative branches represent realistic L1 decision-making, not additional tests performed in the lab. During controlled lab preparation, printing worked before the Print Spooler was stopped. The reproduced incident showed error `0x800706ba`, and `Get-Service -Name Spooler` confirmed the service was stopped. An elevated administrator session was used to start the service, its Running status was verified, and printing the same Notepad document to PDF succeeded. The saved PDF was opened to verify its contents. In a production environment, L1 would follow organizational authorization requirements before restarting services. ServiceNow documentation remains pending.
 
 ## Investigation & Findings
 
