@@ -30,38 +30,85 @@ The investigation focused on determining whether the issue involved network conn
 
 Since the user could access the shared folder and read the file, the investigation focused on file permissions rather than general network connectivity.
 
+
 ## Troubleshooting Flow
 
 ```mermaid
 flowchart TD
-    A["User cannot save changes to shared file"]
-    B["Confirm shared folder connectivity"]
-    C{"Folder accessible?"}
-    D["Investigate network path and SMB connectivity"]
-    E["Test file read access"]
-    F{"File opens successfully?"}
-    G["Investigate file access restrictions"]
-    H["Attempt to modify and save file"]
-    I{"Save successful?"}
-    J["Investigate other reported symptoms"]
-    K["Check NTFS Effective Access"]
-    L["Read allowed; Modify not allowed"]
-    M["Check AD security-group membership"]
-    N["Read group present; Modify group missing"]
-    O["Verify authorization for access change"]
-    P["Add user to Modify security group"]
-    Q["Refresh Windows sign-in session"]
-    R["Retest file modification"]
-    S["Save successful and changes verified"]
+    A["User can open shared document<br/>but cannot save changes"]
 
-    A --> B --> C
-    C -->|No| D
-    C -->|Yes| E --> F
-    F -->|No| G
-    F -->|Yes| H --> I
-    I -->|Yes| J
-    I -->|No| K --> L --> M --> N --> O --> P --> Q --> R --> S
+    B["Initial triage:<br/>Which file and shared folder?<br/>What happens when saving?<br/>When did the issue start?<br/>Are other files or users affected?<br/>Is edit access expected?<br/>What is the business impact?"]
+
+    C["Test shared folder access:<br/>\\WIN-2OHH0UDL9CT\Department"]
+
+    D{"Can user access<br/>the shared file?"}
+
+    E["No → Investigate network access,<br/>share availability and permissions"]
+
+    F["Yes → Reproduce file<br/>modification and save failure"]
+
+    G["Check SMB share permissions<br/>and NTFS Effective Access"]
+
+    H{"SMB share permissions<br/>allow modification?"}
+
+    I["No → Review share permissions<br/>and required access authorization<br/>Escalate if necessary"]
+
+    J["Yes → Check NTFS Effective Access<br/>for affected user"]
+
+    K{"NTFS Modify access<br/>granted?"}
+
+    L["Yes → Check file-specific restrictions<br/>and other causes of save failure"]
+
+    M["No → Read access confirmed<br/>Modify access missing"]
+
+    N["Inspect AD security group<br/>membership in ADUC"]
+
+    O{"User belongs to required<br/>Modify group?"}
+
+    P["Yes → Review group-based permissions<br/>and current sign-in token"]
+
+    Q["No → User belongs to<br/>SJ_Department_Read only"]
+
+    R{"Modification access<br/>approved and authorized?"}
+
+    S["No → Request approval or<br/>escalate with permission findings"]
+
+    T["Yes → Controlled administrator action:<br/>Add user to SJ_Department_Modify"]
+
+    U["Sign out and sign back in<br/>to refresh group membership token"]
+
+    V["Retry editing and saving<br/>Test-Report.txt"]
+
+    W{"Changes save successfully<br/>and remain after reopening?"}
+
+    X["No → Investigate remaining access issue<br/>or escalate with evidence"]
+
+    Y["Yes → Confirm file modification<br/>and access restored"]
+
+    Z["Document findings, authorized action,<br/>verification and user update<br/>ServiceNow documentation pending"]
+
+    A --> B --> C --> D
+
+    D -->|No| E
+    D -->|Yes| F --> G --> H
+
+    H -->|No| I
+    H -->|Yes| J --> K
+
+    K -->|Yes| L
+    K -->|No| M --> N --> O
+
+    O -->|Yes| P
+    O -->|No| Q --> R
+
+    R -->|No| S
+    R -->|Yes| T --> U --> V --> W
+
+    W -->|No| X
+    W -->|Yes| Y --> Z
 ```
+
+**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making, not additional tests performed during the lab. In the controlled lab, the user could access and read `Test-Report.txt` but could not modify and save it. SMB share permissions were checked, and NTFS Effective Access showed Read access without Modify access. AD investigation confirmed membership in `SJ_Department_Read` but not `SJ_Department_Modify`. After a controlled, authorized lab group-membership change and a fresh sign-in, the user successfully edited, saved, and reopened the document. In production, L1 must verify identity, access entitlement, and organizational authorization before making permission changes. ServiceNow documentation remains pending.
 
 ## Investigation & Findings
 
