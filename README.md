@@ -5,9 +5,9 @@
 
 I'm preparing for my first IT Support role through hands-on labs focused on realistic issues encountered by L1 service desk technicians.
 
-I created this portfolio to develop and demonstrate practical troubleshooting skills, with an emphasis on understanding the user's problem, investigating systematically, making appropriate decisions within L1 responsibilities, and resolving issues efficiently.
+My focus goes beyond resolving technical issues. In each case, I focus on understanding the user's problem, performing relevant checks, narrowing down the cause, making appropriate decisions within L1 responsibilities, verifying the outcome, and documenting the work accurately.
 
-Each case documents the reported issue, initial triage, troubleshooting steps, technical findings, resolution or escalation, and verification. I focus on explaining what was actually checked, what was found, and how those findings guided the next steps.
+Each case documents the reported issue, initial triage, troubleshooting steps, technical findings, and resolution or escalation. I explain what I actually checked, what I found, and how those findings guided my next steps.
 
 All scenarios are simulated in a controlled lab environment, with technical findings and outcomes supported by hands-on evidence.
 
