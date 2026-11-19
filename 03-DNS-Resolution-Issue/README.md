@@ -15,6 +15,7 @@ The issue was reproduced in a controlled lab by configuring CLIENT1 with incorre
 - Domain: `techcorp.local`
 - Internal DNS server: `192.168.56.106`
 - VirtualBox networking: Host-only and NAT adapters
+- Affected account: `TECHCORP\abel.tuter`
 - Affected website: `www.wikipedia.org`
 
 ## Initial Triage & Basic Checks
@@ -31,7 +32,6 @@ The investigation focused on determining whether CLIENT1 had a general network c
 | Direct query to an alternative DNS server | Successful |
 
 Since CLIENT1 could establish an external connection by IP address but could not resolve website names using its configured DNS servers, the investigation focused on DNS configuration.
-
 
 ## Troubleshooting Flow
 
@@ -69,7 +69,7 @@ flowchart TD
 
     P["Lab finding:<br/>Invalid IPv4 DNS on both adapters<br/>and invalid IPv6 DNS on NAT adapter"]
 
-    Q["Restore correct DNS settings:<br/>Ethernet → 192.168.56.106<br/>NAT adapter → Automatic DNS"]
+    Q["Restore correct DNS settings:<br/>Host-only → 192.168.56.106<br/>NAT adapter → Automatic DNS"]
 
     R["Verify DNS resolution:<br/>nslookup www.wikipedia.org<br/>nslookup techcorp.local"]
 
@@ -79,24 +79,22 @@ flowchart TD
 
     U["Yes → Open Wikipedia in Edge<br/>Confirm website loads"]
 
-    V["Document findings, correction<br/>and user-facing verification<br/>Update ServiceNow ticket"]
+    V["Document findings, correction<br/>and verification<br/>Update ServiceNow incident"]
 
     A --> B --> C --> D --> E
-
     E -->|No| F
     E -->|Yes| G --> H --> I
-
     I -->|Yes| J
     I -->|No| K --> L --> M
-
     M -->|No| N
     M -->|Yes| O --> P --> Q --> R --> S
-
     S -->|No| T
     S -->|Yes| U --> V
 ```
 
-**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making; they do not imply every branch was tested. In the controlled lab, Wikipedia failed to load in Edge with a DNS-related error. `Test-NetConnection 1.1.1.1 -Port 443` succeeded, but the default `nslookup www.wikipedia.org` timed out. An explicit lookup using `1.1.1.1` succeeded, pointing to the client's configured DNS resolver path. The simulated fault involved invalid IPv4 DNS settings on both network adapters and an invalid IPv6 DNS server on the NAT adapter. Restoring the domain DNS server (`192.168.56.106`) on the host-only adapter and automatic DNS on the NAT adapter restored internal and external name resolution. Wikipedia then loaded successfully in Edge. The browser's original Secure DNS setting was also restored after testing. ServiceNow documentation remains pending.
+**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making; they do not imply every branch was tested. In the controlled lab, Wikipedia failed to load in Edge with a DNS-related error. `Test-NetConnection 1.1.1.1 -Port 443` succeeded, but the default `nslookup www.wikipedia.org` timed out. An explicit lookup using `1.1.1.1` succeeded, pointing to the client's configured DNS resolver path.
+
+The simulated fault involved invalid IPv4 DNS settings on both network adapters and an invalid IPv6 DNS server on the NAT adapter. Restoring the domain DNS server (`192.168.56.106`) on the host-only adapter and automatic DNS on the NAT adapter restored internal and external name resolution. Wikipedia then loaded successfully in Edge. The browser's original Secure DNS setting was also restored after testing.
 
 ## Investigation & Findings
 
@@ -184,7 +182,7 @@ For this controlled lab, CLIENT1's original DNS settings were restored.
 - Restored IPv4 DNS to **Obtain DNS server address automatically**.
 - Restored IPv6 DNS to **Obtain DNS server address automatically**.
 
-No IP addresses, subnet masks, or default gateways were changed.
+No IP addresses, subnet masks, or default gateways were changed as part of this DNS correction.
 
 ### 1. Verify DNS Resolution
 
@@ -227,8 +225,52 @@ The website loaded successfully after restoring the DNS configuration.
 
 ## ServiceNow Documentation
 
-*Pending — ServiceNow developer instance unavailable.*
+**Incident:** `INC0010016`  
+**Caller:** Abel Tuter  
+**Platform:** ServiceNow Personal Developer Instance  
+**Record type:** Incident  
+**Category:** Network / DNS  
+**Status:** Resolved
 
-The opening incident, technician work notes, customer-visible update, and resolution record will be added when the instance is available.
+The incident was documented retrospectively in ServiceNow to demonstrate realistic L1 ticket handling, including internal work notes, customer-visible communication, and resolution details.
 
+### 1. Incident Record
 
+The incident records the website access failure affecting Abel Tuter on CLIENT1.
+
+The initial description identifies the reported browser error without prematurely attributing the problem to DNS configuration.
+
+![ServiceNow Incident INC0010016](01-ServiceNow-Incident.png)
+
+### 2. Technician Work Notes & Customer Communication
+
+**Internal Work notes**
+
+The technician's documentation follows the investigation and corrective actions chronologically:
+
+1. Reproduced the website access failure in Edge. Wikipedia could not be reached because the server IP address could not be found.
+2. Confirmed external IP connectivity using `Test-NetConnection 1.1.1.1 -Port 443`.
+3. Reviewed DNS configuration and identified incorrect IPv4 DNS settings on both adapters and an incorrect IPv6 DNS server on the NAT adapter.
+4. Confirmed that the default DNS lookup timed out while a direct query to `1.1.1.1` succeeded.
+5. Restored the host-only adapter's DNS server to `192.168.56.106` and the NAT adapter's IPv4/IPv6 DNS settings to automatic. Flushed the DNS cache.
+6. Verified internal and external DNS resolution and confirmed Wikipedia loaded successfully in Edge. Restored the original Edge Secure DNS setting after testing.
+
+**Customer-visible update**
+
+A concise update was documented explaining that the workstation's DNS configuration had been corrected and access to the affected website was successfully tested.
+
+The customer communication was simulated for the lab. No real employee confirmation or production approval is claimed.
+
+![ServiceNow Work Notes and Customer Comments](07-ServiceNow-WorkNotes-And-Comments.png)
+
+### 3. Incident Resolution
+
+**Root cause:** Incorrect IPv4 and IPv6 DNS server settings on CLIENT1 prevented normal website name resolution.
+
+**Corrective action:** Restored the host-only adapter's preferred DNS server to `192.168.56.106` and returned the NAT adapter's IPv4/IPv6 DNS configuration to automatic. Flushed the DNS resolver cache.
+
+**Verification:** External and internal DNS lookups succeeded, `techcorp.local` resolved to `192.168.56.106`, and `www.wikipedia.org` loaded successfully in Microsoft Edge.
+
+The incident was marked **Resolved** following successful technical verification in the controlled lab.
+
+![ServiceNow Incident Resolution](08-ServiceNow-Resolution.png)
