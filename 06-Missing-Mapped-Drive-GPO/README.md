@@ -17,6 +17,8 @@ The issue was reproduced in a controlled lab by linking the drive-mapping Group 
 - Initially linked OU: `Lab-DriveMapping`
 - Shared folder: `\\WIN-2OHH0UDL9CT\Department`
 - Expected mapped drive: `Department (S:)`
+- Ticketing platform: ServiceNow
+- Incident: `INC0010019`
 
 ## Initial Triage & Basic Checks
 
@@ -32,10 +34,9 @@ The investigation focused on determining whether the issue involved access to th
 | Shared document | `Test-Report.txt` accessible |
 | Applied user GPOs | Drive-mapping GPO not listed |
 
-In a real support interaction, additional questions would establish when the drive disappeared, whether other users were affected, and whether the user had recently changed computers or departments.
+In a real support interaction, additional questions would establish when the drive disappeared, whether other users were affected, whether the user had recently changed computers or departments, and the business impact.
 
 Because the shared folder was accessible directly, the investigation focused on the drive-mapping configuration and Group Policy application.
-
 
 ## Troubleshooting Flow
 
@@ -105,7 +106,11 @@ flowchart TD
     T -->|Yes| V --> W
 ```
 
-**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making; they do not imply every branch was tested. In the lab, Department (S:) was missing, direct UNC access worked, and `gpresult` confirmed the drive-mapping GPO was not applied. Investigation identified that the user belonged to the HR OU while the GPO was linked to the Lab-DriveMapping OU. During lab preparation, a missing drive-mapping preference was corrected before the final scope-related failure was reproduced. The controlled administrator correction linked the existing GPO to the HR OU. After Group Policy refresh and a new sign-in, the GPO applied, S: appeared, and `Test-Report.txt` was accessible. In production, an L1 technician would escalate unauthorized GPO changes. ServiceNow documentation remains pending.
+**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making; they do not imply every branch was tested. In the lab, Department (S:) was missing, direct UNC access worked, and `gpresult` confirmed the drive-mapping GPO was not applied.
+
+Investigation identified that Abel belonged to the HR OU while the GPO was linked to the Lab-DriveMapping OU. During lab preparation, a missing drive-mapping preference was corrected before the final scope-related failure was reproduced.
+
+The controlled administrator correction linked the existing GPO to the HR OU. After Group Policy refresh and a new sign-in, the GPO applied, S: appeared, and `Test-Report.txt` was accessible. In production, an L1 technician would escalate unauthorized GPO changes.
 
 ## Investigation & Findings
 
@@ -184,7 +189,7 @@ This confirmed that the OU scope mismatch was preventing the configured user pol
 
 In a production environment, an L1 technician would document the Group Policy findings and escalate the required GPO scope change to the team authorized to manage Group Policy.
 
-For this controlled lab, the correction was performed using administrator privileges.
+For this controlled lab, the correction was performed using administrator privileges. No production change authorization was obtained.
 
 ### Corrective Action
 
@@ -243,6 +248,86 @@ Opened:
 
 ## ServiceNow Documentation
 
-*Pending — ServiceNow developer instance unavailable.*
+**Incident:** `INC0010019`  
+**Caller:** Abel Tuter  
+**Category:** Network  
+**Affected workstation:** CLIENT1  
+**Assigned technician:** ITIL User  
+**Final state:** Resolved  
+**Platform:** ServiceNow Personal Developer Instance
 
-The opening incident, technician work notes, customer-visible update, escalation or authorization details, and resolution record will be added when the instance is available.
+The incident was documented retrospectively to demonstrate realistic L1 Service Desk ticket ownership, troubleshooting documentation, customer communication, escalation judgment, and resolution verification.
+
+### 1. Incident Creation & Assignment
+
+Created an incident for the reported missing Department (S:) network drive.
+
+**Short description:**
+
+`Department (S:) mapped drive missing on CLIENT1`
+
+**Initial incident description:**
+
+> User reports that the Department (S:) network drive is missing from File Explorer on CLIENT1.
+>
+> The drive is normally used to access shared department files. The user requests assistance restoring the mapped drive.
+>
+> Initial investigation is required to determine whether the issue involves network connectivity, shared-folder access, permissions, or drive-mapping configuration.
+
+The incident was assigned to ITIL User and moved to **In Progress** for investigation.
+
+The initial description deliberately focused on the user-reported symptom rather than revealing the root cause before troubleshooting.
+
+![ServiceNow Opening Incident](01-ServiceNow-Incident.png)
+
+### 2. Technician Work Notes & Customer Communication
+
+The investigation and corrective actions were documented in the incident's internal Work notes.
+
+**Internal Work notes — INC0010019**
+
+1. Confirmed Department (S:) was missing from File Explorer on CLIENT1 while signed in as `TECHCORP\abel.tuter`.
+
+2. Tested direct access to `\\WIN-2OHH0UDL9CT\Department`. Shared folder opened successfully, and `Test-Report.txt` was accessible.
+
+3. Ran `gpresult /r` and reviewed applied user policies. `Company Security Policy` was listed, but `Lab-Department-Drive-Mapping` was not applied.
+
+4. Reviewed Active Directory and Group Policy on DC1. Confirmed Abel's account was in the HR OU while `Lab-Department-Drive-Mapping` was linked only to the Lab-DriveMapping OU. During lab preparation, corrected a missing drive-mapping preference; the scope mismatch remained reproducible.
+
+5. Performed a controlled administrator correction by linking the existing GPO to the HR OU while retaining security-group targeting. In production, this change would require authorization or escalation to the Group Policy administration team.
+
+6. Ran `gpupdate /force` and signed out and back in. Confirmed the drive-mapping GPO appeared in `gpresult /scope user /r`.
+
+7. Verified Department (S:) appeared in File Explorer and opened successfully. `Test-Report.txt` was accessible and displayed the expected contents.
+
+These notes recorded the investigation sequence, observed findings, administrator correction, and verification without presenting the lab change as an ordinary unrestricted L1 action.
+
+**Customer-visible update — Additional comments**
+
+> The Department (S:) network drive has been restored on your workstation. We verified that the drive appears in File Explorer and that the shared files can be opened successfully.
+>
+> Please let us know if you experience any further issues accessing the drive.
+
+The customer-visible message explained the outcome without unnecessary technical details.
+
+This communication was documented as part of the simulated lab workflow; it was not an actual conversation with an employee.
+
+![ServiceNow Work Notes and Customer Comments](07-ServiceNow-WorkNotes-And-Comments.png)
+
+### 3. Incident Resolution
+
+After documenting the completed investigation and verification, the incident was moved to **Resolved**.
+
+**Resolution summary**
+
+**Root cause:** The `Lab-Department-Drive-Mapping` GPO was linked to the `Lab-DriveMapping` OU rather than the affected user's `HR` OU, preventing the drive-mapping policy from applying.
+
+**Resolution:** Linked the existing GPO to the HR OU using administrator privileges in the controlled lab, retaining the configured security-group targeting. Refreshed Group Policy and signed out and back in.
+
+**Verification:** Confirmed the GPO appeared in the applied user policies, Department (S:) was restored in File Explorer, and `Test-Report.txt` opened successfully from the mapped drive.
+
+The incident was resolved based on direct verification using Abel's lab account. No separate confirmation from a real employee was obtained.
+
+**L1 authorization boundary:** In production, changes to GPO scope would require appropriate authorization or escalation. The administrator correction in this case was performed solely in the controlled lab.
+
+![ServiceNow Incident Resolution](08-ServiceNow-Resolution.png)
