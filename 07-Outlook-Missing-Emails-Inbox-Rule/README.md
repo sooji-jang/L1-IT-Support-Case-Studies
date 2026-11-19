@@ -7,7 +7,8 @@
 **Affected User:** David Brown — Finance Department  
 **Workstation:** CLIENT1 (`TECHCORP\david.brown`)  
 **Microsoft 365 Account:** `david.brown@techcorp993.onmicrosoft.com`  
-**Status:** Technical resolution verified | ServiceNow documentation pending
+**ServiceNow Incident:** `INC0010020`  
+**Status:** Resolved — Technical verification and ServiceNow documentation completed
 
 ---
 
@@ -31,6 +32,8 @@ The affected message is:
 
 The preparation of this fault is separate from the incident investigation documented below.
 
+The investigation, corrective action, and functional verification were subsequently documented in ServiceNow incident `INC0010020`.
+
 ---
 
 ## 2. Initial Triage & Basic Checks
@@ -48,9 +51,9 @@ Before investigating, an L1 technician should establish the symptoms, scope, and
 
 **Identity verification:** Follow organizational procedures before accessing or modifying a user's mailbox settings.
 
-These questions represent a realistic simulated support intake, not a recorded conversation with an actual employee.
+These questions represent a realistic simulated support intake, not a recorded conversation with an actual employee. No separate identity-verification interaction was recorded during this lab.
 
-### Confirmed lab findings
+### Confirmed Lab Findings
 
 - David's Outlook Inbox was accessible.
 - Other Finance email had previously arrived normally.
@@ -123,7 +126,9 @@ flowchart TD
     T -->|Yes| V
 ```
 
-**Flowchart note:** Alternative branches demonstrate relevant L1 diagnostic decisions. They do not imply that every branch was tested. In the controlled lab, the sender-based rule was disabled without a real organizational approval workflow. In production, an L1 technician would confirm the user's intended mail handling and follow authorization requirements before changing the rule.
+**Flowchart note:** Alternative branches demonstrate relevant L1 diagnostic decisions. They do not imply that every branch was tested.
+
+In the controlled lab, the sender-based rule was disabled without a real organizational approval workflow. In production, an L1 technician would confirm the user's intended mail handling and follow authorization requirements before changing the rule.
 
 ---
 
@@ -186,6 +191,8 @@ The Finance sender-based Inbox rule was disabled in David's Outlook settings.
 
 Disabling the rule is reversible and allows the technician to verify the correction without permanently removing the original configuration.
 
+This action was performed in the controlled lab. In production, confirmation of the user's intended mail handling and appropriate authorization would be required before modifying the rule.
+
 ### Screenshot 05 — Finance Email Delivery Restored
 
 ![New Finance email delivered to David's Inbox after disabling the rule](05-Finance-Email-Delivery-Restored.png)
@@ -241,22 +248,108 @@ No actual customer confirmation or escalation was performed in this controlled l
 
 ---
 
-## 7. ServiceNow Documentation — Pending
+## 7. ServiceNow Documentation
 
-The ServiceNow Personal Developer Instance was unavailable during this lab. No incident ticket or ticket notes are represented as completed.
+**Incident:** `INC0010020`  
+**Caller:** David Brown  
+**Department:** Finance  
+**Category:** Software  
+**Subcategory:** Application Error  
+**Application:** Outlook (new) / Exchange Online  
+**Affected account:** `david.brown@techcorp993.onmicrosoft.com`  
+**Assigned technician:** ITIL User  
+**Final state:** Resolved  
+**Platform:** ServiceNow Personal Developer Instance
 
-When available, the following will be documented:
+The completed technical investigation was documented retrospectively in ServiceNow to demonstrate realistic incident management, technician documentation, customer-visible communication, and resolution verification.
 
-- Opening incident, affected user, symptoms, scope, and impact.
-- Identity-verification and initial-triage records.
-- Chronological technician work notes reflecting actual findings.
-- Customer-visible progress and resolution updates.
-- Root cause, authorized correction, and verification results.
+### 7.1 Incident Creation & Assignment
 
-**Reserved screenshots:**
+Created an incident for the expected Finance email missing from David Brown's Outlook Inbox.
 
-- `01-ServiceNow-Incident.png` — Opening incident and initial triage.
-- `06-ServiceNow-Resolution.png` — Final incident record and resolution details.
+**Short description:**
+
+`Expected Finance email missing from Outlook Inbox`
+
+**Initial incident description:**
+
+> User reports that an expected email from TECHCORP Finance (techcorpfinance@techcorp993.onmicrosoft.com) is not appearing in the Outlook Inbox.
+>
+> Expected subject: November Finance Update - Test
+>
+> Affected account: david.brown@techcorp993.onmicrosoft.com  
+> Application: Outlook (new)  
+> Workstation: CLIENT1
+>
+> User reports receiving other emails normally. The missing Finance message needs to be located and its delivery or folder placement investigated.
+>
+> Business impact: Unable to locate the expected work-related Finance email. Exact urgency and operational impact not confirmed.
+
+The incident was assigned to ITIL User and moved to **In Progress** for investigation.
+
+The initial incident description focused on the user-reported symptoms rather than introducing the root cause before troubleshooting.
+
+![ServiceNow Incident In Progress](01-ServiceNow-Incident.png)
+
+### 7.2 Technician Work Notes & Customer Communication
+
+The investigation, corrective action, and verification were documented in the incident's internal Work notes.
+
+**Internal Work notes — INC0010020**
+
+1. Reviewed the reported issue for David Brown (`david.brown@techcorp993.onmicrosoft.com`). The expected `November Finance Update - Test` email from TECHCORP Finance was missing from the Outlook Inbox. Other emails were being received normally.
+
+2. Checked Outlook (new) with the Inbox All filter. Confirmed the expected Finance message was not visible.
+
+3. Searched the mailbox and located the missing message in Archive. This confirmed the message had reached the mailbox but was not in the expected folder.
+
+4. Reviewed **Outlook Settings → Mail → Rules**. Identified an enabled sender-based Inbox rule moving messages from TECHCORP Finance to Archive.
+
+5. Disabled the rule in the controlled lab. In production, the user's intended mail handling and authorization would need to be confirmed before modifying mailbox rules.
+
+6. Sent a new test email from the TECHCORP Finance shared mailbox with subject `November Finance Update - Verification`. Confirmed the new message arrived in David's Inbox.
+
+7. Verified normal Inbox delivery for new Finance messages. The previously archived message was not moved back to the Inbox. No real employee confirmation was obtained.
+
+These notes document the investigation in chronological order and distinguish observed results from the simulated support interaction.
+
+**Customer-visible update — Additional comments**
+
+> We located the missing Finance email in your Outlook Archive folder and identified an Inbox rule that was automatically moving messages from TECHCORP Finance.
+>
+> The rule has been disabled, and we verified that a new Finance test email arrived successfully in your Inbox.
+>
+> The original email remains in Archive and can be moved back to your Inbox if needed. Please let us know if you experience any further issues.
+
+The customer-visible message explained what happened, what was corrected, and how successful delivery was verified.
+
+It also accurately communicated that the original email remained in Archive.
+
+This was simulated customer communication recorded in ServiceNow. It does not represent an actual conversation or independent confirmation from a real employee.
+
+![ServiceNow Work Notes and Customer Comments](06-ServiceNow-WorkNotes-And-Comments.png)
+
+### 7.3 Incident Resolution
+
+After the troubleshooting findings, corrective action, and verification were documented, the incident was moved to **Resolved**.
+
+**Resolution code:** Solution provided / Solved (Permanently)
+
+**Resolution summary**
+
+**Root cause:** An enabled sender-based Outlook Inbox rule automatically moved incoming messages from TECHCORP Finance to Archive, preventing them from appearing in David Brown's Inbox.
+
+**Resolution:** Located the missing message in Archive and disabled the Finance sender-based Inbox rule in the controlled lab. No actual organizational approval was obtained.
+
+**Verification:** Sent a new Finance test message with subject `November Finance Update - Verification` and confirmed it arrived successfully in David's Inbox.
+
+**Remaining item:** The original `November Finance Update - Test` message remained in Archive. It was not moved back to the Inbox.
+
+The incident was resolved based on direct functional verification using David's lab mailbox. No separate confirmation from a real employee was obtained.
+
+**L1 authorization boundary:** In production, modifying a user's mailbox rules would require appropriate access, verification of the intended behavior, and compliance with organizational authorization procedures.
+
+![ServiceNow Incident Resolution](07-ServiceNow-Resolution.png)
 
 ---
 
@@ -264,7 +357,11 @@ When available, the following will be documented:
 
 This case demonstrates that an email missing from the Inbox does not necessarily indicate failed delivery.
 
-By checking the user's mailbox before investigating Exchange Online delivery, L1 can narrow down the cause and avoid unnecessary troubleshooting.
+By locating the message in Archive before investigating Exchange Online mail flow, L1 can narrow the problem efficiently and avoid unnecessary troubleshooting.
+
+Disabling the sender-based rule restored normal Inbox delivery for new messages. The resolution was verified by sending another Finance email and confirming it arrived in the expected folder.
+
+The ServiceNow incident also demonstrates chronological technical documentation, customer-visible communication, and accurate resolution records.
 
 **Skills demonstrated:**
 
@@ -273,7 +370,10 @@ By checking the user's mailbox before investigating Exchange Online delivery, L1
 - Inbox rule analysis
 - Evidence-based diagnostic decisions
 - L1 authorization and escalation awareness
-- Functional verification and technical documentation
+- Functional verification
+- ServiceNow incident management
+- Technician Work notes and customer communication
+- Accurate resolution documentation
 
 **Guiding principle:**
 
