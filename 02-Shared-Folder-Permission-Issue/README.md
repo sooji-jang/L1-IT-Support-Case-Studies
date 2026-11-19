@@ -30,7 +30,6 @@ The investigation focused on determining whether the issue involved network conn
 
 Since the user could access the shared folder and read the file, the investigation focused on file permissions rather than general network connectivity.
 
-
 ## Troubleshooting Flow
 
 ```mermaid
@@ -85,7 +84,7 @@ flowchart TD
 
     Y["Yes → Confirm file modification<br/>and access restored"]
 
-    Z["Document findings, authorized action,<br/>verification and user update<br/>ServiceNow documentation pending"]
+    Z["Document findings, authorized action,<br/>verification and user update"]
 
     A --> B --> C --> D
 
@@ -108,7 +107,7 @@ flowchart TD
     W -->|Yes| Y --> Z
 ```
 
-**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making, not additional tests performed during the lab. In the controlled lab, the user could access and read `Test-Report.txt` but could not modify and save it. SMB share permissions were checked, and NTFS Effective Access showed Read access without Modify access. AD investigation confirmed membership in `SJ_Department_Read` but not `SJ_Department_Modify`. After a controlled, authorized lab group-membership change and a fresh sign-in, the user successfully edited, saved, and reopened the document. In production, L1 must verify identity, access entitlement, and organizational authorization before making permission changes. ServiceNow documentation remains pending.
+**Troubleshooting note:** Initial triage questions and alternative branches illustrate realistic L1 decision-making, not additional tests performed during the lab. In the controlled lab, the user could access and read `Test-Report.txt` but could not modify and save it. SMB share permissions were checked, and NTFS Effective Access showed Read access without Modify access. AD investigation confirmed membership in `SJ_Department_Read` but not `SJ_Department_Modify`. After a controlled lab group-membership change and a fresh sign-in, the user successfully edited, saved, and reopened the document. In production, L1 must verify identity, access entitlement, and organizational authorization before making permission changes.
 
 ## Investigation & Findings
 
@@ -120,7 +119,7 @@ The account could open and read `Test-Report.txt` but could not save modificatio
 
 This indicated that file access was available, but the permissions required to save changes were insufficient.
 
-![02-Shared-Folder-Permission-Issue](02-Shared-Folder-Permission-Issue.png)
+![Shared Folder Permission Issue](02-Shared-Folder-Permission-Issue.png)
 
 ### 2. NTFS Effective Access
 
@@ -182,6 +181,47 @@ On CLIENT1:
 
 ## ServiceNow Documentation
 
-*Pending — ServiceNow developer instance unavailable.*
+**Incident:** `INC0010015`  
+**Platform:** ServiceNow Personal Developer Instance  
+**Record type:** Incident  
+**Technical outcome:** Resolved and verified in the lab
 
-The opening incident, technician work notes, customer-visible update, and resolution record will be added when the instance is available.
+The incident was created retrospectively to demonstrate realistic L1 ticket handling, including the reported issue, technical troubleshooting, customer-visible communication, and resolution.
+
+### 1. Incident Record
+
+The incident records the file modification failure affecting `TECHCORP\abel.tuter` in the Department shared folder on CLIENT1.
+
+![ServiceNow Incident INC0010015](01-ServiceNow-Incident.png)
+
+### 2. Technician Work Notes & Customer Communication
+
+**Internal Work notes**
+
+The technician's notes summarize the investigation and actions chronologically:
+
+1. Reproduced the file save failure using `TECHCORP\abel.tuter` on CLIENT1.
+2. Confirmed SMB connectivity on TCP 445 and reviewed share permissions and NTFS Effective Access. The account could read the file but lacked NTFS Modify access.
+3. Identified membership in `SJ_Department_Read` but not `SJ_Department_Modify`.
+4. Added the lab account to `SJ_Department_Modify` while retaining its existing Read membership. No direct folder permission changes were made.
+5. Signed out and back in, then verified that `Test-Report.txt` could be edited, saved, closed, and reopened with the changes retained.
+
+**Customer-visible update**
+
+A concise update explains that shared-folder access was corrected and that editing and saving the document were successfully tested.
+
+The customer communication was simulated for this lab. No actual employee confirmation or production access approval is claimed.
+
+![ServiceNow Work Notes and Customer Comments](06-ServiceNow-WorkNotes-And-Comments.png)
+
+### 3. Incident Resolution
+
+**Root cause:** The account had Read access to the Department shared folder but lacked NTFS Modify access because it was not a member of `SJ_Department_Modify`.
+
+**Corrective action:** Added `TECHCORP\abel.tuter` to `SJ_Department_Modify` while retaining `SJ_Department_Read`. Existing share and NTFS permission assignments remained unchanged.
+
+**Verification:** After a fresh sign-in, successfully edited, saved, closed, and reopened `Test-Report.txt` from the shared folder. The modifications were retained.
+
+The technical issue was resolved and verified in the controlled lab.
+
+![ServiceNow Incident Resolution](07-ServiceNow-Resolution.png)
