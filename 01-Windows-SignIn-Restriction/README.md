@@ -75,7 +75,7 @@ flowchart TD
     N -->|Yes| P
 ```
 
-**Troubleshooting note:** Initial triage questions and alternative branches represent realistic L1 decision-making, not additional actions performed. In the controlled lab, the account was enabled and unlocked, but its AD `Log On To` restriction allowed CLIENT2 only. After correcting the restriction to permit CLIENT1 while retaining CLIENT2, domain sign-in succeeded and `whoami` confirmed `techcorp\abel.tuter`. In production, identity verification and appropriate authorization are required before account changes. ServiceNow documentation remains pending.
+**Troubleshooting note:** Initial triage questions and alternative branches represent realistic L1 decision-making, not additional actions performed. In the controlled lab, the account was enabled and unlocked, but its AD `Log On To` restriction allowed CLIENT2 only. After correcting the restriction to permit CLIENT1 while retaining CLIENT2, domain sign-in succeeded and `whoami` confirmed `techcorp\abel.tuter`. In production, identity verification and appropriate authorization are required before account changes.
 
 ## Investigation & Findings
 
@@ -115,6 +115,47 @@ Ran `whoami` to confirm the signed-in domain account.
 
 ## ServiceNow Documentation
 
-*Pending — ServiceNow developer instance unavailable.*
+**Incident:** `INC0010014`  
+**Platform:** ServiceNow Personal Developer Instance  
+**Record type:** Incident  
+**Status:** Resolved
 
-The opening incident, technician work notes, customer-visible update, and resolution record will be added when the instance is available.
+The incident was documented retrospectively in ServiceNow to demonstrate realistic L1 ticket handling, including internal work notes, customer-visible communication, and resolution details.
+
+### 1. Incident Record
+
+The incident records the Windows sign-in failure affecting `TECHCORP\abel.tuter` on CLIENT1.
+
+![ServiceNow Incident INC0010014](01-ServiceNow-Incident.png)
+
+### 2. Technician Work Notes & Customer Communication
+
+**Internal Work notes**
+
+The technician's notes document the troubleshooting in chronological order:
+
+1. Reproduced the Windows sign-in restriction error on CLIENT1.
+2. Confirmed the AD account was enabled and not locked.
+3. Identified that the `Log On To` restriction permitted CLIENT2 only.
+4. Added CLIENT1 to the permitted workstation list while retaining CLIENT2.
+5. Verified successful domain sign-in using `whoami`.
+
+**Customer-visible update**
+
+A concise update was documented explaining that the sign-in restriction had been corrected and that access to CLIENT1 was successfully tested.
+
+The customer communication was simulated for this lab. No actual employee confirmation or production authorization was claimed.
+
+![ServiceNow Work Notes and Customer Comments](05-ServiceNow-WorkNotes-And-Comments.png)
+
+### 3. Incident Resolution
+
+**Root cause:** CLIENT1 was excluded from the user's permitted workstations in Active Directory.
+
+**Corrective action:** Added CLIENT1 to the allowed workstation list while retaining CLIENT2.
+
+**Verification:** Successfully signed in to CLIENT1 using `TECHCORP\abel.tuter` and confirmed the domain account with `whoami`.
+
+The incident was marked **Resolved** following successful technical verification in the controlled lab.
+
+![ServiceNow Incident Resolution](06-ServiceNow-Resolution.png)
