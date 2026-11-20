@@ -22,7 +22,6 @@ All scenarios are simulated in a controlled lab environment, with technical find
 - **Ticketing:** ServiceNow (incident documentation in progress)
 - **Virtualization:** Oracle VirtualBox
 
-
 ## Case Studies
 
 | **Case** | **Scenario** | **Focus** |
@@ -35,6 +34,8 @@ All scenarios are simulated in a controlled lab environment, with technical find
 | 06 | [Missing Mapped Drive — Group Policy](https://github.com/sooji-jang/L1-IT-Support-Case-Studies/blob/main/06-Missing-Mapped-Drive-GPO) | Investigating GPO application and organizational unit scope |
 | 07 | [Finance Emails Missing from Outlook Inbox](https://github.com/sooji-jang/L1-IT-Support-Case-Studies/blob/main/07-Outlook-Missing-Emails-Inbox-Rule) | Identifying an Inbox rule that redirected messages and verifying restored delivery |
 | 08 | [Microsoft 365 MFA Verification Issue](https://github.com/sooji-jang/L1-IT-Support-Case-Studies/blob/main/08-Microsoft-365-MFA-Verification-Issue) | Investigating MFA access issues and restoring authentication using Temporary Access Pass |
+| 09 | [Outlook Shared Mailbox Send As Issue](https://github.com/sooji-jang/L1-IT-Support-Case-Studies/blob/main/09-Outlook-Shared-Mailbox-Send-As-Issue) | Investigating shared mailbox sending failures and missing Send As permissions |
+| 10 | [Windows Proxy Configuration Issue](https://github.com/sooji-jang/L1-IT-Support-Case-Studies/blob/main/10-Windows-Proxy-Configuration-Issue) | Identifying an incorrect Windows proxy configuration and restoring website access |
+| 11 | [Active Directory Account Lockout](https://github.com/sooji-jang/L1-IT-Support-Case-Studies/blob/main/11-Active-Directory-Account-Lockout) | Investigating account lockout status, reviewing security events, and restoring domain sign-in |
 
 Additional cases will be added as they are completed and reviewed.
-
