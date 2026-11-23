@@ -18,23 +18,24 @@ A new employee, **Carla Humble** (Operations), needs a Windows 11 workstation pr
 | Active Directory domain | `techcorp.local` |
 | Domain DNS server | `192.168.56.106` (DC1) |
 | Employee account | `TECHCORP\carla.humble` |
+| Employee department | Operations (simulated) |
 | Employee access | Standard domain user |
 
 ## Request Triage and Authorization
 
 For a production onboarding request, L1 would confirm the employee, department, requested device, start date, and business requirements with the authorized requester. Account creation, domain joining, and credential handoff would follow the organization's approval and delegated-access procedures.
 
-For this lab, the employee and department were fictionalized, and the provisioning tasks were performed using authorized lab administrator access. No production approval, identity verification, or handoff is claimed.
+For this lab, the employee and department were fictionalized, and the provisioning tasks were performed using lab administrator access. No production approval, identity verification, or handoff is claimed.
 
 ## Provisioning and Verification
 
-### 1. Configure and join the workstation
+### 1. Configure and Join the Workstation
 
 Installed Windows 11 Pro, named the workstation `ONBOARD01`, and configured connectivity to DC1. Verified Active Directory DNS discovery before joining `techcorp.local`. After restarting, confirmed domain membership in Windows System Properties and the `ONBOARD01` computer account in Active Directory.
 
 ![ONBOARD01 domain membership verified](01-Domain-Join-Verified.png)
 
-### 2. Create the employee account and verify sign-in
+### 2. Create the Employee Account and Verify Sign-In
 
 Checked Active Directory for an existing Carla Humble account before creating `carla.humble` in the default **Users** container. Required a password change at first sign-in, then signed in to ONBOARD01 using the domain account.
 
@@ -53,13 +54,13 @@ These results confirm the GPOs were listed as applied; they do not independently
 
 ![Applied user Group Policy verified](03-Group-Policy-Verified.png)
 
-### 4. Check updates and device status
+### 4. Check Updates and Device Status
 
-Windows Update reported **You're up to date**. Device Manager showed no warning symbols or unknown devices. The VirtualBox display-adapter limitation was noted separately and was not treated as a production hardware validation.
+Windows Update reported **You're up to date**. Device Manager showed no warning symbols or unknown devices.
 
 ![Windows Update status verified](04-Windows-Update-Verified.png)
 
-### 5. Verify endpoint protection
+### 5. Verify Endpoint Protection
 
 Checked Microsoft Defender Antivirus with PowerShell:
 
@@ -67,13 +68,13 @@ Checked Microsoft Defender Antivirus with PowerShell:
 Get-MpComputerStatus | Select-Object AMRunningMode, AntivirusEnabled, RealTimeProtectionEnabled
 ```
 
-Results: **Normal**, **True**, and **True**, respectively. This verifies the reported antivirus and real-time protection state, not the full security posture of a production endpoint.
+Results: **Normal**, **True**, and **True**, respectively, confirming that antivirus and real-time protection were enabled.
 
 ![Microsoft Defender endpoint protection verified](05-Endpoint-Security-Verified.png)
 
-### 6. Confirm access to domain resources
+### 6. Confirm Access to Domain Resources
 
-Signed in as Carla and opened `\\techcorp.local\SYSVOL`. Initial access failed while DC1 was powered off; access succeeded after DC1 was started. No DNS, SMB, or firewall changes were required. Also confirmed Carla's Windows profile folder was created under `C:\Users`.
+Verified that Carla could access `\\techcorp.local\SYSVOL` and that her Windows user profile was created successfully.
 
 ## Outcome
 
