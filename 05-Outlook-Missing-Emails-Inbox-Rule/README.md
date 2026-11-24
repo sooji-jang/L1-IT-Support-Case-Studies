@@ -195,7 +195,7 @@ No actual customer confirmation or escalation was performed in this controlled l
 
 The completed technical investigation was documented retrospectively in ServiceNow to demonstrate realistic incident management, technician documentation, customer-visible communication, and resolution verification.
 
-### 7.1 Incident Creation & Assignment
+### 6.1 Incident Creation & Assignment
 
 Created an incident for the expected Finance email missing from David Brown's Outlook Inbox.
 
@@ -223,7 +223,7 @@ The initial incident description focused on the user-reported symptoms rather th
 
 ![ServiceNow Incident In Progress](01-ServiceNow-Incident.png)
 
-### 7.2 Technician Work Notes & Customer Communication
+### 6.2 Technician Work Notes & Customer Communication
 
 The investigation, corrective action, and verification were documented in the incident's internal Work notes.
 
@@ -261,7 +261,7 @@ This was simulated customer communication recorded in ServiceNow. It does not re
 
 ![ServiceNow Work Notes and Customer Comments](06-ServiceNow-WorkNotes-And-Comments.png)
 
-### 7.3 Incident Resolution
+### 6.3 Incident Resolution
 
 After the troubleshooting findings, corrective action, and verification were documented, the incident was moved to **Resolved**.
 
@@ -285,7 +285,7 @@ The incident was resolved based on direct functional verification using David's 
 
 ---
 
-## 8. Key Takeaways
+## 7. Key Takeaways
 
 This case demonstrates that an email missing from the Inbox does not necessarily indicate failed delivery.
 
