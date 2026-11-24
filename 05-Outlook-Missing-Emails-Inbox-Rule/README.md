@@ -64,75 +64,7 @@ These findings directed the investigation toward mailbox organization and Inbox 
 
 ---
 
-## 3. Troubleshooting Flow
-
-```mermaid
-flowchart TD
-    A["User reports Finance email<br/>missing from Outlook Inbox"]
-
-    B["Initial triage:<br/>Which sender and message?<br/>When was it sent?<br/>Are other emails or users affected?<br/>What is the business impact?<br/>Verify identity as required"]
-
-    C["Check Inbox with All filter"]
-    D{"Expected email<br/>visible in Inbox?"}
-
-    E["Yes → Investigate filters<br/>or another reported symptom"]
-
-    F["No → Search all folders<br/>for the exact message"]
-
-    G{"Message found?"}
-
-    H["No → Check Junk and Deleted Items;<br/>investigate delivery or escalate"]
-
-    I{"Message located<br/>in Archive?"}
-
-    J["No → Investigate the folder<br/>where the message was found"]
-
-    K["Yes → Check Outlook settings:<br/>Mail → Rules"]
-
-    L{"Enabled rule moves<br/>Finance emails to Archive?"}
-
-    M["No → Investigate other<br/>message-movement causes"]
-
-    N["Yes → Cause identified:<br/>Sender-based Inbox rule"]
-
-    O["Confirm expected behavior<br/>and authorization to change rule"]
-
-    P{"Change authorized?"}
-
-    Q["No → Refer for approval<br/>or escalate with findings"]
-
-    R["Yes → Disable the rule"]
-
-    S["Send a new Finance test email"]
-
-    T{"New email arrives<br/>in Inbox?"}
-
-    U["No → Continue investigation<br/>or escalate with evidence"]
-
-    V["Yes → Verify normal delivery<br/>Offer to restore archived message<br/>Document resolution"]
-
-    A --> B --> C --> D
-    D -->|Yes| E
-    D -->|No| F --> G
-    G -->|No| H
-    G -->|Yes| I
-    I -->|No| J
-    I -->|Yes| K --> L
-    L -->|No| M
-    L -->|Yes| N --> O --> P
-    P -->|No| Q
-    P -->|Yes| R --> S --> T
-    T -->|No| U
-    T -->|Yes| V
-```
-
-**Flowchart note:** Alternative branches demonstrate relevant L1 diagnostic decisions. They do not imply that every branch was tested.
-
-In the controlled lab, the sender-based rule was disabled without a real organizational approval workflow. In production, an L1 technician would confirm the user's intended mail handling and follow authorization requirements before changing the rule.
-
----
-
-## 4. Investigation & Findings
+## 3. Investigation & Findings
 
 ### Screenshot 02 — Missing Finance Email
 
@@ -181,7 +113,7 @@ In the controlled lab, the sender-based rule was disabled without a real organiz
 
 ---
 
-## 5. Resolution & Verification
+## 4. Resolution & Verification
 
 ### Corrective Action
 
@@ -219,7 +151,7 @@ The previously archived email would need to be moved back to the Inbox separatel
 
 ---
 
-## 6. L1 Scope, Communication & Escalation
+## 5. L1 Scope, Communication & Escalation
 
 ### L1 Responsibilities
 
@@ -248,7 +180,7 @@ No actual customer confirmation or escalation was performed in this controlled l
 
 ---
 
-## 7. ServiceNow Documentation
+## 6. ServiceNow Documentation
 
 **Incident:** `INC0010020`  
 **Caller:** David Brown  
