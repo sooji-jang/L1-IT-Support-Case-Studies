@@ -7,7 +7,7 @@ Each case documents the reported issue or request, the checks I performed, what 
 
 Where applicable, ServiceNow records include internal work notes, customer communication, and resolution details.
 
-All scenarios are simulated in a controlled lab environment, with technical findings and outcomes supported by actual hands-on testing and screenshots.
+All scenarios were simulated in a controlled lab environment, with technical findings and outcomes supported by hands-on testing and screenshots.
 
 **My approach:** Work systematically, investigate purposefully, resolve efficiently, and document accurately.
 
