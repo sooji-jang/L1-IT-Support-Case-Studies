@@ -1,5 +1,5 @@
 
-# Case 03 — Website Access Failure Due to DNS Misconfiguration
+# Case 06 — Website Access Failure Due to DNS Misconfiguration
 
 ## Incident Summary
 
