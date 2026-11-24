@@ -1,5 +1,5 @@
 
-# Case 11 — Active Directory Account Lockout
+# Case 03 — Active Directory Account Lockout
 
 **ServiceNow incident:** `INC0010025` · **Status:** Resolved  
 **Environment:** Windows Server 2022 (DC1) · Active Directory Domain Services · Windows 11 (CLIENT1) · ServiceNow  
