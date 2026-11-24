@@ -1,5 +1,5 @@
 
-# Case 02 — Shared Folder Permission Issue
+# Case 08 — Shared Folder Permission Issue
 
 ## Incident Summary
 
