@@ -1,115 +1,107 @@
 
 # Case 02 — Remote Support: Application Troubleshooting
 
+**ServiceNow incident:** `INC0010029` · **Status:** Resolved  
+**Environment:** Windows 11 (CLIENT1) · Microsoft Quick Assist · Microsoft Edge · ServiceNow  
+**User:** Abel Tuter  
+**Outcome:** diagrams.net functionality restored through remote troubleshooting
+
 ## Incident Summary
 
-A user, **Abel Tuter**, reported that diagrams.net would not load in Microsoft Edge. The application displayed the error **"Please ensure JavaScript is enabled,"** preventing the user from opening and editing a workflow diagram needed for work.
+An employee reported that diagrams.net would not load in Microsoft Edge, displaying the error **"Please ensure JavaScript is enabled."** The issue prevented Abel Tuter from opening and editing a workflow diagram needed for work.
 
-The issue was reproduced and resolved through a Microsoft Quick Assist remote-support session in a controlled Windows 11 lab environment.
+The objective was to investigate the application failure through an authorized remote-support session, identify the cause, restore functionality, and verify that the original task could be completed.
 
-**ServiceNow Incident:** INC0010029
+![ServiceNow incident opened for the reported application issue](01-ServiceNow-Incident.png)
 
-> **Lab context:** This case simulates an L1 Service Desk incident. The remote-support session, troubleshooting, verification, and ServiceNow documentation were performed in a controlled lab using a ServiceNow Personal Developer Instance.
+## Initial Triage & First-Contact Assessment
 
-## Environment
-
-| Component | Details |
+| Question / Check | Finding |
 |---|---|
-| Employee workstation | CLIENT1 — Windows 11 (VirtualBox VM) |
-| Support workstation | Physical Windows 11 PC |
-| Remote support tool | Microsoft Quick Assist |
-| Affected application | diagrams.net (Microsoft Edge) |
-| Service management | ServiceNow Personal Developer Instance |
-| Domain | `techcorp.local` |
+| What is the reported problem? | diagrams.net fails to load in Microsoft Edge. |
+| What error appears? | "Please ensure JavaScript is enabled." |
+| Who and what are affected? | Abel Tuter; diagrams.net on CLIENT1. |
+| What is the business impact? | Unable to open or edit a workflow diagram. |
+| Is remote assistance authorized? | Screen sharing and remote control were permitted through Quick Assist. |
+| When did the issue begin? | Not established through a user interview. |
 
-## Initial Triage
+The investigation focused on reproducing the error and checking browser configuration before considering broader corrective actions.
 
-The reported error indicated a possible browser configuration issue, but the cause needed to be verified before making changes.
-
-The initial troubleshooting focused on:
-
-- Identifying the affected application and exact error message.
-- Establishing whether the issue was limited to a particular website.
-- Reproducing the failure before changing browser settings.
-- Obtaining permission before accessing and controlling the user's workstation remotely.
-
-Microsoft Edge was confirmed to load a general website during baseline testing, helping establish that the browser and network connection were functional before the simulated fault was introduced.
-
-## Investigation and Resolution
+## Investigation & Findings
 
 ### 1. Establish Remote Support and Reproduce the Issue
 
-Established a Microsoft Quick Assist session between the support workstation and CLIENT1.
+Connected to CLIENT1 using Microsoft Quick Assist. Screen sharing and remote control were permitted before troubleshooting.
 
-Screen sharing and remote control were explicitly permitted on CLIENT1 before troubleshooting began.
+Opened diagrams.net in Microsoft Edge and reproduced the reported error:
 
-Reproduced the issue in Microsoft Edge. Navigating to diagrams.net displayed **"Please ensure JavaScript is enabled"** instead of loading the application.
+**"Please ensure JavaScript is enabled."**
 
-![Application error observed through Quick Assist](02-Application-Error.png)
+![Application loading error observed through Quick Assist](02-Application-Error.png)
 
-### 2. Investigate JavaScript Permissions
+**Finding:** The application could not load, and the error indicated that JavaScript permissions were a relevant area to investigate. The message alone did not establish whether JavaScript was disabled globally or restricted for the affected website.
 
-The error indicated that JavaScript availability was a relevant troubleshooting path.
+### 2. Check Microsoft Edge JavaScript Permissions
 
-Opened Microsoft Edge's JavaScript settings and found `https://app.diagrams.net` listed under **Not allowed to use JavaScript**.
+Opened Microsoft Edge's JavaScript settings:
 
-This site-specific restriction matched the observed application failure.
+`edge://settings/content/javascript`
 
-![Site-specific JavaScript restriction identified](03-JavaScript-Restriction-Identified.png)
+Found `https://app.diagrams.net` listed under **Not allowed to use JavaScript**.
 
-### 3. Correct the Browser Configuration
+![Site-specific JavaScript restriction identified in Microsoft Edge](03-JavaScript-Restriction-Identified.png)
 
-Removed the JavaScript restriction for `https://app.diagrams.net` without modifying unrelated browser settings.
+**Finding:** The site-specific restriction explained why diagrams.net could not load. The issue was associated with the browser's website permissions rather than a confirmed application installation or network failure.
 
-Refreshed the application and confirmed that diagrams.net loaded successfully.
+## Resolution & Verification
 
-Created a blank diagram to verify that the editor was functional, rather than relying solely on the disappearance of the error message.
+### 1. Correct the Browser Setting
 
-![Application functionality restored through Quick Assist](04-Application-Functionality-Restored.png)
+Removed `https://app.diagrams.net` from the blocked JavaScript list in Microsoft Edge.
 
-### 4. Complete Remote Support and Documentation
+The change was limited to the affected website. No browser reset, application reinstallation, or unrelated configuration changes were required.
 
-Ended the Quick Assist session after verifying the application.
+### 2. Retest the Original Task
 
-Documented the investigation, identified cause, corrective action, and verification results in ServiceNow incident **INC0010029**.
+Refreshed diagrams.net through the Quick Assist session.
 
-Recorded three chronological internal work notes and a customer-visible update explaining that the browser issue had been corrected.
+**Verified:**
+- The application loaded without the previous error.
+- The diagram editor opened successfully.
+- A blank diagram could be created.
 
-![ServiceNow work notes and customer communication](05-ServiceNow-Work-Notes-and-Comments.png)
+![diagrams.net editor functioning after the browser correction](04-Application-Functionality-Restored.png)
 
-## Resolution
+**Verification:** The original application task worked after the JavaScript restriction was removed. The result was verified directly during the remote session.
 
-**Status: Resolved**
+The Quick Assist session was ended after troubleshooting.
 
-**Root cause:** A site-specific JavaScript restriction in Microsoft Edge prevented diagrams.net from loading.
+## L1 Authorization & Escalation
 
-**Corrective action:** Removed the restriction for the affected website.
+Remote screen sharing and control require the user's permission. In a workplace, L1 would also follow the organization's approved remote-support procedures before accessing an employee's computer.
 
-**Verification:** diagrams.net loaded successfully, and a blank diagram was created in the editor.
+The correction was limited to a site-specific browser setting. If the restriction had been enforced through organizational policy, L1 would verify the intended configuration and escalate to the appropriate administration team rather than override it.
 
-No application reinstallation or broader browser configuration changes were required.
+No escalation was required for the simulated issue.
 
-The resolution and verification were recorded in ServiceNow.
+## ServiceNow Documentation
 
-![Resolved ServiceNow incident](06-ServiceNow-Resolution.png)
+Documented the incident in ServiceNow as `INC0010029`, including three chronological internal work notes:
 
-## L1 Support Scope and Escalation
+1. **Initial investigation:** Established the Quick Assist session and reproduced the application error.
+2. **Root cause identified:** Found the site-specific JavaScript restriction in Microsoft Edge.
+3. **Resolution and verification:** Removed the restriction, confirmed editor functionality, and ended the remote session.
 
-The issue was resolved within the simulated L1 support scope through an approved remote session, focused browser troubleshooting, and a site-specific configuration correction.
+A customer-visible update explained that the browser setting had been corrected and the application tested successfully.
 
-In a production environment, the technician would first confirm that the browser setting was not intentionally enforced by organizational policy. Policy-managed restrictions or changes requiring additional authorization would be escalated rather than overridden.
+![ServiceNow work notes and customer-visible update](05-ServiceNow-Work-Notes-and-Comments.png)
+
+The incident was marked **Resolved**, with resolution notes recording the corrective action and successful verification.
+
+![Resolved ServiceNow incident with resolution information](06-ServiceNow-Resolution.png)
 
 ## Outcome
 
-Restored access to diagrams.net through Quick Assist and verified that the affected application was functional.
+**Resolved and verified.** A site-specific JavaScript restriction prevented diagrams.net from loading in Microsoft Edge. After removing the restriction through Quick Assist, the application opened successfully and a new diagram could be created.
 
-This case demonstrates:
-
-- Attended remote support with user permission.
-- First-contact application troubleshooting.
-- Evidence-based root cause identification.
-- Targeted browser configuration correction.
-- Functional verification before incident resolution.
-- Accurate ServiceNow work notes, customer communication, and resolution documentation.
-
-The incident was documented and resolved in the simulated ServiceNow environment.
+The incident was documented and resolved in ServiceNow.
