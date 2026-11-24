@@ -1,5 +1,5 @@
 
-# Case 07 — Finance Emails Missing from Outlook Inbox
+# Case 05 — Finance Emails Missing from Outlook Inbox
 
 **Category:** Microsoft 365 / Outlook Troubleshooting  
 **Ticket Type:** Incident (Simulated)  
