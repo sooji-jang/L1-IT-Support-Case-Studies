@@ -75,58 +75,6 @@ These questions represent realistic L1 triage, not a recorded conversation with 
 
 ---
 
-## 3. Troubleshooting Flow
-
-```mermaid
-flowchart TD
-    A["User cannot complete<br/>Microsoft 365 MFA"]
-
-    B["Confirm symptoms, affected service,<br/>password acceptance and<br/>available verification options"]
-
-    C{"Accessible alternative<br/>verification method available?"}
-
-    D["Yes → Guide user through<br/>approved verification method"]
-
-    E["No → Complete approved<br/>identity-verification procedure"]
-
-    F{"Identity verified and<br/>recovery authorized?"}
-
-    G["No → Escalate to authorized<br/>identity or security team"]
-
-    H["Yes → Authorized administrator<br/>issues Temporary Access Pass"]
-
-    I["User signs in using TAP"]
-
-    J["Remove inaccessible registration<br/>and register replacement Authenticator"]
-
-    K["Test fresh Outlook sign-in<br/>using regular password and MFA"]
-
-    L{"Normal MFA<br/>sign-in successful?"}
-
-    M["No → Continue investigation<br/>or escalate with findings"]
-
-    N["Yes → Remove temporary<br/>recovery credential"]
-
-    O["Document verification,<br/>communicate outcome<br/>and resolve incident"]
-
-    A --> B --> C
-    C -->|Yes| D --> K
-    C -->|No| E --> F
-    F -->|No| G
-    F -->|Yes| H --> I --> J --> K
-    K --> L
-    L -->|No| M
-    L -->|Yes| N --> O
-```
-
-**Troubleshooting note:** Alternative branches illustrate realistic L1 decision-making and do not imply that every branch was tested.
-
-The controlled lab followed the unavailable verification method → simulated identity-verification procedure → administrator-issued Temporary Access Pass → Authenticator re-registration → successful normal MFA sign-in path.
-
-No real organizational identity verification, manager approval, or production authorization was performed. The escalation branch was not tested.
-
----
-
 ## 4. Identity Verification Before MFA Recovery
 
 MFA recovery is security-sensitive because unauthorized authentication-method changes could compromise an employee's account.
