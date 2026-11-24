@@ -29,28 +29,6 @@ In production, L1 would confirm the exact error, timing, business impact, whethe
 
 ![Windows sign-in screen showing Abel's account is locked](02-Windows-Account-Locked.png)
 
-## Troubleshooting Flow
-
-```mermaid
-flowchart TD
-    A["User reports Windows sign-in blocked"] --> B["Confirm error, affected account and impact"]
-    B --> C{"Account locked in AD?"}
-    C -->|No| D["Investigate another sign-in cause"]
-    C -->|Yes| E["Review lockout policy and Event 4740"]
-    E --> F{"Suspicious or repeated lockout?"}
-    F -->|Yes| G["Escalate to identity/security team"]
-    F -->|No| H["Verify identity and L1 authorization"]
-    H --> I{"Unlock permitted?"}
-    I -->|No| J["Route to authorized team"]
-    I -->|Yes| K["Unlock account in ADUC"]
-    K --> L["Confirm unlocked status and test sign-in"]
-    L --> M{"Sign-in successful?"}
-    M -->|No| N["Continue diagnosis or escalate"]
-    M -->|Yes| O["Document outcome and resolve ticket"]
-```
-
-*The hands-on path was lockout shown on CLIENT1 → AD status confirmed → effective policy and Event 4740 reviewed → account unlocked → AD status and Windows sign-in verified. Identity checks, approvals, and alternate branches describe production decisions, not actions claimed as completed in the lab.*
-
 ## Investigation & Findings
 
 ### 1. Confirm account status in Active Directory
