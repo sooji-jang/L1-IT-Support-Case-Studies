@@ -1,5 +1,5 @@
 
-# Case 08 — Microsoft 365 MFA Verification Issue
+# Case 04 — Microsoft 365 MFA Verification Issue
 
 **Category:** Microsoft 365 / Identity & Authentication  
 **Ticket Type:** Incident (Simulated)  
