@@ -75,7 +75,7 @@ These questions represent realistic L1 triage, not a recorded conversation with 
 
 ---
 
-## 4. Identity Verification Before MFA Recovery
+## 3. Identity Verification Before MFA Recovery
 
 MFA recovery is security-sensitive because unauthorized authentication-method changes could compromise an employee's account.
 
@@ -112,9 +112,9 @@ Depending on organizational policy:
 
 ---
 
-## 5. Investigation & Findings
+## 4. Investigation & Findings
 
-### 5.1 Confirm the Registered Authentication Method
+### 4.1 Confirm the Registered Authentication Method
 
 The Microsoft Entra account had a registered Microsoft Authenticator method associated with the Pixel 10 used in the lab.
 
@@ -134,13 +134,13 @@ This was not an incorrect-password issue, and no evidence established a Microsof
 
 ---
 
-## 6. Recovery & Verification
+## 5. Recovery & Verification
 
 The recovery was performed using lab administrator permissions.
 
 In a production environment, the technician would first complete identity verification and obtain any required authorization. TAP issuance and authentication-method administration must be performed by personnel with appropriate delegated permissions.
 
-### 6.1 Temporary Access Pass Issued
+### 5.1 Temporary Access Pass Issued
 
 Using the Microsoft Entra admin center, a one-time Temporary Access Pass (TAP) was generated for David's lab account.
 
@@ -154,7 +154,7 @@ No TAP value is included in this documentation.
 
 **What it does not prove:** That normal Authenticator verification had been restored.
 
-### 6.2 Account Access Restored Using TAP
+### 5.2 Account Access Restored Using TAP
 
 David's account was accessed using the Temporary Access Pass without approving the existing Authenticator request.
 
@@ -168,7 +168,7 @@ The welcome screen confirms account access but does not, by itself, identify whi
 
 **Next action:** Restore a usable Microsoft Authenticator registration and verify normal MFA sign-in.
 
-### 6.3 Microsoft Authenticator Re-Registered
+### 5.3 Microsoft Authenticator Re-Registered
 
 During recovery:
 
@@ -191,7 +191,7 @@ The same physical Pixel 10 was reused to simulate the replacement device.
 
 A fresh sign-in was required to verify the recovery.
 
-### 6.4 Normal MFA Sign-In Verified
+### 5.4 Normal MFA Sign-In Verified
 
 Performed a new Outlook sign-in using David's regular Microsoft 365 account password.
 
@@ -216,7 +216,7 @@ The corresponding Microsoft Entra sign-in record was reviewed and confirmed succ
 
 **Outcome:** Normal Microsoft 365 MFA functionality was restored in the controlled lab.
 
-### 6.5 Temporary Recovery Credential Removed
+### 5.5 Temporary Recovery Credential Removed
 
 After successful verification, the Temporary Access Pass was deleted from David's authentication methods.
 
@@ -226,7 +226,7 @@ Removing the temporary recovery credential completed the lab recovery process.
 
 ---
 
-## 7. Resolution & L1 Scope
+## 6. Resolution & L1 Scope
 
 **Resolved in the controlled lab.**
 
@@ -266,7 +266,7 @@ No real employee confirmation or escalation occurred.
 
 ---
 
-## 8. ServiceNow Documentation
+## 7. ServiceNow Documentation
 
 **Incident:** `INC0010021`  
 **Caller:** David Brown  
@@ -282,7 +282,7 @@ The completed technical investigation was documented retrospectively in ServiceN
 
 The ServiceNow record distinguishes the simulated identity-verification process from the technical recovery actually performed using lab administrator permissions.
 
-### 8.1 Incident Creation & Assignment
+### 7.1 Incident Creation & Assignment
 
 Created an incident for David Brown's inability to complete Microsoft 365 MFA after replacing his phone.
 
@@ -312,7 +312,7 @@ The opening description focused on the reported symptoms, affected service, and 
 
 ![ServiceNow Incident In Progress](01-ServiceNow-Incident.png)
 
-### 8.2 Technician Work Notes & Customer Communication
+### 7.2 Technician Work Notes & Customer Communication
 
 The investigation and recovery actions were documented in chronological internal Work notes.
 
@@ -350,7 +350,7 @@ This was simulated customer communication recorded in ServiceNow. It does not re
 
 ![ServiceNow Work Notes and Customer Comments](07-ServiceNow-WorkNotes-And-Comments.png)
 
-### 8.3 Incident Resolution
+### 7.3 Incident Resolution
 
 After documenting the recovery and verification, the incident was moved to **Resolved**.
 
@@ -372,7 +372,7 @@ The incident was resolved based on direct functional verification in the control
 
 ---
 
-## 9. Key Takeaways
+## 8. Key Takeaways
 
 This case demonstrates why MFA support requires both technical troubleshooting and security judgment.
 
