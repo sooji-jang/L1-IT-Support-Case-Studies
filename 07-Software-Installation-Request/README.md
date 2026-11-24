@@ -1,5 +1,5 @@
 
-# Case 05 — Software Installation Request: 7-Zip
+# Case 07 — Software Installation Request: 7-Zip
 
 ## Service Request Summary
 
