@@ -1,83 +1,146 @@
 
 # Case 01 — Windows Workstation Setup & Provisioning
 
-## Simulated Service Request
+**Request:** Simulated new-employee workstation provisioning  
+**Status:** Completed  
+**Environment:** Windows 11 Pro (ONBOARD01) · Windows Server 2022 (DC1) · Active Directory Domain Services · VirtualBox  
+**Lab user:** Carla Humble — Operations (`TECHCORP\carla.humble`)  
+**Outcome:** Domain-joined workstation configured; employee sign-in and baseline readiness verified
 
-A new employee, **Carla Humble** (Operations), needs a Windows 11 workstation prepared for her first day. The assigned workstation, **ONBOARD01**, must be joined to the `techcorp.local` domain, allow Carla to sign in with a standard user account, and pass basic workstation-readiness checks.
+## Service Request Summary
 
-**Business need:** Provide a working domain-connected workstation so the employee can begin using authorized company resources.
+A new employee, **Carla Humble (Operations)**, requires a Windows 11 workstation prepared for her first day. The assigned workstation, **ONBOARD01**, needs to be joined to the `techcorp.local` domain, configured for standard-user access, and checked for basic operational readiness.
 
-> **Lab context:** This is a simulated onboarding request completed in a controlled VirtualBox environment, not a real company deployment. No ServiceNow request was submitted or approved for this case.
+The objective was to prepare the workstation, verify domain authentication and required configuration, and confirm that the employee could access domain resources.
 
-## Environment
+## Initial Assessment & Provisioning Requirements
 
-| Component | Details |
+| Requirement / Check | Lab Finding |
 |---|---|
-| Workstation | ONBOARD01 — Windows 11 Pro (VirtualBox VM) |
-| Domain controller | DC1 — Windows Server 2022 |
-| Active Directory domain | `techcorp.local` |
-| Domain DNS server | `192.168.56.106` (DC1) |
-| Employee account | `TECHCORP\carla.humble` |
-| Employee department | Operations (simulated) |
-| Employee access | Standard domain user |
+| Who is the workstation assigned to? | Carla Humble — Operations. |
+| What device requires provisioning? | ONBOARD01 — Windows 11 Pro. |
+| Which domain should the device join? | `techcorp.local`, managed by DC1. |
+| Does the employee already have an AD account? | No matching account was found before provisioning. |
+| What access level is required? | Standard domain user without local administrator privileges. |
+| What must be verified before completion? | Domain sign-in, Group Policy, updates, device status, endpoint protection, and domain resource access. |
 
-## Request Triage and Authorization
+In production, L1 would also confirm the approved onboarding request, employee start date, device assignment, and any department-specific requirements before provisioning. These administrative approvals were not performed in the lab.
 
-For a production onboarding request, L1 would confirm the employee, department, requested device, start date, and business requirements with the authorized requester. Account creation, domain joining, and credential handoff would follow the organization's approval and delegated-access procedures.
-
-For this lab, the employee and department were fictionalized, and the provisioning tasks were performed using lab administrator access. No production approval, identity verification, or handoff is claimed.
-
-## Provisioning and Verification
+## Provisioning & Verification
 
 ### 1. Configure and Join the Workstation
 
-Installed Windows 11 Pro, named the workstation `ONBOARD01`, and configured connectivity to DC1. Verified Active Directory DNS discovery before joining `techcorp.local`. After restarting, confirmed domain membership in Windows System Properties and the `ONBOARD01` computer account in Active Directory.
+Installed Windows 11 Pro, configured the computer name as `ONBOARD01`, and established network connectivity to the domain controller.
+
+Verified Active Directory DNS discovery using DC1 (`192.168.56.106`) before joining the workstation to `techcorp.local`.
+
+After restarting, confirmed domain membership in Windows System Properties and verified that the `ONBOARD01` computer account appeared in Active Directory.
 
 ![ONBOARD01 domain membership verified](01-Domain-Join-Verified.png)
 
+**Verification:** ONBOARD01 successfully joined the domain and was registered as a computer account in Active Directory.
+
 ### 2. Create the Employee Account and Verify Sign-In
 
-Checked Active Directory for an existing Carla Humble account before creating `carla.humble` in the default **Users** container. Required a password change at first sign-in, then signed in to ONBOARD01 using the domain account.
+Searched Active Directory for an existing Carla Humble account before creating `carla.humble` in the default **Users** container.
 
-Verified the signed-in identity and workstation with `whoami` and `hostname`. Checked local Administrators membership and Carla's domain group membership: the account belongs to **Domain Users** and was not granted local administrator access.
+Configured the account to require a password change at first sign-in.
 
-![Carla's domain sign-in and workstation identity verified](02-Domain-User-Sign-In-Verified.png)
+Signed in to ONBOARD01 using Carla's domain credentials and verified the session with:
 
-### 3. Verify Group Policy
+```cmd
+whoami
+hostname
+```
 
-Used `gpresult` to check policy application:
+**Observed:**
+- `whoami`: `techcorp\carla.humble`
+- `hostname`: `ONBOARD01`
 
-- **User scope:** `Company Security Policy`
-- **Computer scope:** `Default Domain Policy`
+![Employee domain sign-in verified on ONBOARD01](02-Domain-User-Sign-In-Verified.png)
 
-These results confirm the GPOs were listed as applied; they do not independently validate every setting within those policies.
+Checked local Administrators membership using `net localgroup Administrators` and verified Carla's domain group membership using `net user carla.humble /domain`.
 
-![Applied user Group Policy verified](03-Group-Policy-Verified.png)
+**Finding:** Carla belonged to **Domain Users** and was not a member of the workstation's local Administrators group. The account had standard-user access.
 
-### 4. Check Updates and Device Status
+### 3. Verify Group Policy Application
 
-Windows Update reported **You're up to date**. Device Manager showed no warning symbols or unknown devices.
+Checked the Group Policy results for both the employee and workstation.
+
+**User policy:**
+
+```cmd
+gpresult /scope user /r
+```
+
+**Observed:** `Company Security Policy`
+
+**Computer policy:**
+
+```cmd
+gpresult /scope computer /r
+```
+
+**Observed:** `Default Domain Policy`
+
+![User Group Policy application verified](03-Group-Policy-Verified.png)
+
+**Verification:** Both user-side and computer-side Group Policy results showed applied domain policies. These checks confirmed policy application, not the effectiveness of every individual setting.
+
+### 4. Check Windows Updates and Device Status
+
+Opened Windows Update and confirmed the workstation reported **"You're up to date."**
+
+Reviewed Device Manager for warning symbols and unknown devices. No device warnings or unknown devices were observed.
 
 ![Windows Update status verified](04-Windows-Update-Verified.png)
 
+**Verification:** Windows Update reported no outstanding updates, and Device Manager showed no immediately visible device errors.
+
 ### 5. Verify Endpoint Protection
 
-Checked Microsoft Defender Antivirus with PowerShell:
+Checked Microsoft Defender Antivirus status using PowerShell:
 
 ```powershell
 Get-MpComputerStatus | Select-Object AMRunningMode, AntivirusEnabled, RealTimeProtectionEnabled
 ```
 
-Results: **Normal**, **True**, and **True**, respectively, confirming that antivirus and real-time protection were enabled.
+**Observed:**
 
-![Microsoft Defender endpoint protection verified](05-Endpoint-Security-Verified.png)
+| Setting | Result |
+|---|---|
+| AMRunningMode | Normal |
+| AntivirusEnabled | True |
+| RealTimeProtectionEnabled | True |
 
-### 6. Confirm Access to Domain Resources
+![Microsoft Defender protection status verified](05-Endpoint-Security-Verified.png)
 
-Verified that Carla could access `\\techcorp.local\SYSVOL` and that her Windows user profile was created successfully.
+**Verification:** Microsoft Defender Antivirus was operating normally with real-time protection enabled.
+
+### 6. Confirm Domain Resource Access and User Profile
+
+Signed in as Carla and successfully accessed:
+
+`\\techcorp.local\SYSVOL`
+
+Also verified that Windows created Carla's user profile under `C:\Users`.
+
+**Verification:** The employee's domain session could access the SYSVOL share, and the local Windows user profile was created successfully.
+
+## L1 Authorization & Escalation
+
+In a production environment, workstation provisioning must follow an approved onboarding request and the organization's device deployment, account management, and security procedures.
+
+L1 may perform workstation configuration, domain joining, user-account checks, and readiness verification when the necessary permissions are delegated. Account creation or changes to organizational policies may require another authorized team.
+
+Domain-join failures, missing required Group Policy, security compliance issues, or insufficient administrative permissions would require further investigation or escalation.
+
+This lab used administrator access within the test environment. No production authorization, physical device deployment, or employee handoff was performed.
 
 ## Outcome
 
-**Baseline lab provisioning completed.** ONBOARD01 was domain joined, Carla successfully signed in as a standard domain user, and the selected Group Policy, update, antivirus, domain-resource, and user-profile checks passed.
+**Workstation provisioning completed and verified in the lab.**
 
-**Scope boundary:** This lab did not include physical laptop deployment, Microsoft 365 licensing, email provisioning, device enrollment, or an actual employee handoff. Those tasks would require separate verification and authorization in a production onboarding workflow.
+ONBOARD01 was successfully joined to `techcorp.local`, and Carla Humble signed in using a standard domain account. Group Policy application, Windows Update status, endpoint protection, domain resource access, and user-profile creation were verified.
+
+The case demonstrates Windows workstation preparation, Active Directory integration, user-access configuration, and baseline readiness checks relevant to L1 IT Support.
